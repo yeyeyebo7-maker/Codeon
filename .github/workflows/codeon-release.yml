@@ -30,6 +30,10 @@ jobs:
         shell: bash
         run: bun install --frozen-lockfile
 
+      - name: Install Electron runtime
+        shell: bash
+        run: node apps/codeon-desktop/node_modules/electron/install.js
+
       - name: Typecheck desktop and engine host
         shell: bash
         run: bun run typecheck:desktop
