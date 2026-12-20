@@ -1,0 +1,22 @@
+[package]
+name = "codeon-feature-connect"
+version = "0.0.1"
+description = "Provider and integration connect dialog, catalog sync, picker catalog reads, and ChatGPT plan welcome for Codeon (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+harness-log = { path = "../../crates/harness-log" }
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

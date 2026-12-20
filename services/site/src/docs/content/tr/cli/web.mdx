@@ -1,0 +1,162 @@
+---
+title: "Web"
+description: "Codeon'u tarayıcıda çalıştırın."
+---
+
+Codeon'un web arayüzü TUI ile aynı sunucuda çalışır. Varsayılan olarak açıktır ve parolayla korunur.
+
+## Erişim
+
+```bash
+$ codeon pair
+
+  Open a link to connect. Links work once and expire in 5 minutes.
+
+  http://127.0.0.1:49374/auth/connect/...
+
+  █▀▀▀▀▀█ ...
+```
+
+Bağlantıyı tarayıcıda açtığınızda oturum çereziyle giriş yapılır ve web arayüzü yüklenir. Codeon uygulamasında QR
+kodunu tarayarak veya bağlantıyı sunucu adresi alanına yapıştırarak uygulamayı aynı şekilde bağlayabilirsiniz. Oturumlar
+30 gün açık kalır; sunucu parolası değiştiğinde tüm oturumlar kapanır.
+
+### SSH üzerinden
+
+Sunucu yalnızca localhost üzerinde dinliyorsa bağlantı noktasını makinenizden yönlendirin ve yazdırılan bağlantıyı yerel
+olarak açın:
+
+```bash
+$ ssh -L 49374:127.0.0.1:49374 my-server
+```
+
+Sunucu varsayılan olarak yalnızca localhost üzerinde dinler. Bağlantı noktası platforma bağlıdır:
+
+| Platform              | Varsayılan bağlantı noktası |
+| --------------------- | --------------------------- |
+| macOS, Linux ve WSL   | 49374                       |
+| Windows               | 28894                       |
+
+Windows 49152 ve üzerindeki bağlantı noktalarını ayırır ve WSL yansıtmalı ağ bağlantısı bunun altında başka bir blok
+ayırır. Geçerli adresi `codeon service status` ile yazdırın:
+
+```bash
+$ codeon service status
+http://127.0.0.1:49374
+```
+
+Bu yapılandırmayı `codeon service` komutuyla değiştirebilirsiniz.
+
+### Uzak erişim
+
+Her yerden bağlanmak için bir [OpenTunnel](https://github.com/anomalyco/opentunnel) uzak adresi üzerinden eşleştirin:
+
+```bash
+$ codeon pair --remote
+```
+
+Uzak erişimi ilk açtığında devam etmeden önce sorar:
+
+```text
+▲  This will expose your Codeon server to the internet.
+│  Traffic is end-to-end encrypted, and access requires your server password.
+│  To pair locally instead, run `codeon pair` without the --remote flag.
+│
+◆  Expose your server to the internet?
+│  ● Yes / ○ No
+```
+
+Etkileşimli bir terminal yoksa komut, kabul etmek için `--yes` iletmediğiniz sürece başarısız olur. Kabul edildikten sonra
+sonraki çalıştırmalar istemi atlar; uzak erişim `codeon service set remote false` ile kapatılmış olsa bile.
+
+## Yapılandırma
+
+Herhangi bir seçeneği `codeon service set` ile ayarlayın:
+
+```bash
+# Listen on every network interface
+$ codeon service set hostname 0.0.0.0
+
+# Use a fixed port instead of the channel default
+$ codeon service set port 49374
+
+# Replace the generated password
+$ codeon service set password "a-long-secret"
+
+# Allow a web client served from another origin
+$ codeon service set cors https://app.example.com,https://other.example.com
+
+# Pass an environment variable to the server process
+$ codeon service set env CODEON_LOG_LEVEL DEBUG
+```
+
+Bir ayarı değiştirmek arka plan sunucusunu durdurur. Yeni yapılandırmayı uygulamak için yeniden başlatın:
+
+```bash
+$ codeon service start
+```
+
+## Bağımsız
+
+`codeon serve` aynı sunucuyu paylaşılan arka plan hizmeti yerine ön planda çalıştırır.
+
+```bash
+$ codeon serve --hostname 0.0.0.0 --port 4096
+server listening on http://0.0.0.0:4096
+server password <password>
+```
+
+Şu durumlarda kullanın:
+
+- Codeon'u paylaşılan, sürekli açık veya uzak bir ana bilgisayarda çalıştırıp istemcileri
+  `codeon --server <url>` ile bağlamak.
+- Tek bir süreç için ana bilgisayar adını, bağlantı noktasını ve CORS kaynaklarını denetlemek.
+- systemd, Docker veya ön plan süreci bekleyen başka bir ortam gibi bir gözetleyici altında çalıştırmak.
+- Paylaşılan arka plan hizmeti yerine ayrılmış bir sunucu tutmak.
+
+Bir istemciyi `--server` ile ona bağlayın:
+
+```bash
+$ codeon --server http://127.0.0.1:4096
+```
+
+### Kimlik doğrulama
+
+Oluşturulan parola yerine sabit bir parola kullanmak için `CODEON_PASSWORD` ayarlayın. Aynı değişken parolayı
+`codeon --server` komutuna da verir.
+
+```bash
+$ CODEON_PASSWORD="a-long-secret" codeon serve --port 4096
+$ CODEON_PASSWORD="a-long-secret" codeon --server http://127.0.0.1:4096
+```
+
+Diğer HTTP istemcileri Basic auth kullanır. Kullanıcı adı her zaman `codeon`dur ve yalnızca parola değiştirilebilir.
+
+```bash
+$ curl -u codeon:a-long-secret http://127.0.0.1:4096/api/info
+```
+
+`codeon service set password` yalnızca yönetilen arka plan hizmeti için geçerlidir. `codeon serve`,
+`CODEON_PASSWORD` değişkenini okur. Değişken ayarlı değilse her başlatmada yeni bir parola üretir.
+
+### Docker
+
+Her sürümde `ghcr.io/anomalyco/codeon` adresinde sürüm etiketiyle bir imaj yayımlanır. İmajın giriş noktası
+`codeon` komutudur ve TUI'yi başlatır; sunucuyu çalıştırmak için `serve` argümanını verin. Sunucuyu `0.0.0.0`
+adresine bağlayın; varsayılan `127.0.0.1` adresine yalnızca kapsayıcının içinden erişilebilir.
+
+```bash
+$ docker run -d --name codeon -p 4096:4096 \
+    -e CODEON_PASSWORD="a-long-secret" \
+    -e ANTHROPIC_API_KEY \
+    -v codeon-data:/root/.local/share/codeon \
+    -v codeon-config:/root/.config/codeon \
+    -v "$PWD":/workspace -w /workspace \
+    ghcr.io/anomalyco/codeon:<version> serve --hostname 0.0.0.0 --port 4096
+```
+
+- Parolanın yeniden başlatmalar arasında değişmemesi için `CODEON_PASSWORD` değişkenini ayarlayın.
+- Veri dizinini (`/root/.local/share/codeon`) kapsayıcıya bağlayın. Bu dizin oturumlarınızın veritabanını barındırır.
+  Bağlamazsanız kapsayıcı silindiğinde oturumlarınız da kaybolur. Genel yapılandırmanızı korumak için yapılandırma
+  dizinini (`/root/.config/codeon`) de bağlayın.
+- Sunucunun hazır olup olmadığını `curl -u codeon:a-long-secret http://127.0.0.1:4096/api/info` komutuyla kontrol edin.

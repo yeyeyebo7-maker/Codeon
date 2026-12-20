@@ -1,0 +1,39 @@
+{
+  "name": "codeon-data-dev",
+  "compatibilityDate": "2026-07-25",
+  "compatibilityFlags": ["nodejs_compat"],
+  "triggers": [
+    { "type": "fetch", "pattern": "dev.codeon.ai/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/en/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/zh/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/zht/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/ko/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/de/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/es/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/fr/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/it/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/da/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/ja/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/pl/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/ru/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/uk/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/ar/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/no/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/br/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/th/data*", "zone": "dev.codeon.ai" },
+    { "type": "fetch", "pattern": "dev.codeon.ai/tr/data*", "zone": "dev.codeon.ai" }
+  ],
+  "observability": { "enabled": true },
+  "workersDev": false,
+  "previewUrls": false,
+  "env": {
+    "ASSETS": { "type": "assets" },
+    "OG_WORKER": { "type": "worker", "worker": "codeon-data-og-dev" },
+    "STAGE": { "type": "text", "value": "dev" },
+    "PUBLIC_URL": { "type": "text", "value": "https://dev.codeon.ai/data" },
+    "DATA_DATABASE_HOST": { "type": "secret" },
+    "DATA_DATABASE_USERNAME": { "type": "secret" },
+    "DATA_DATABASE_PASSWORD": { "type": "secret" }
+  },
+  "manifest": { "type": "partial", "mainModule": "index.mjs", "modules": {} }
+}

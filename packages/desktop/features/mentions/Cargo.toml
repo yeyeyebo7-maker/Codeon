@@ -1,0 +1,20 @@
+[package]
+name = "codeon-feature-mentions"
+version = "0.0.1"
+description = "Composer @ mentions popover, search state machine, badges, session chips, and wire encoding for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-search = { path = "../../crates/codeon-search" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-theme-codeon.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

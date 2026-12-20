@@ -1,0 +1,30 @@
+[package]
+name = "codeon-feature-mcp-apps"
+version = "0.0.1"
+description = "Experimental MCP Apps (io.modelcontextprotocol/ui) sandboxed loopback host, JSON-RPC 2.0 bridge, state machines, and inline/side-panel views for Codeon (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# Heap-size attribution helpers used when `codeon-desktop` enables `perf-monitor`.
+perf-monitor = []
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+base64.workspace = true
+browser-pane = { path = "../../crates/browser-pane" }
+getrandom = "0.4"
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+session-view = { path = "../../crates/session-view" }
+url.workspace = true
+
+[lints]
+workspace = true

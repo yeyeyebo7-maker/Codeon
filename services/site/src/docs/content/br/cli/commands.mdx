@@ -1,0 +1,634 @@
+---
+title: "Comandos da CLI"
+description: "Referência dos comandos de codeon."
+---
+
+Todo comando aceita `--help` para ver a lista completa de flags, por exemplo `codeon run --help`. Alguns comandos ligados ao servidor aceitam `--standalone` para rodar um servidor privado ou `--server <url>` para apontar para um servidor específico; consulte a ajuda do comando para ver as flags compatíveis.
+
+## run
+
+Envia uma mensagem e imprime a resposta sem abrir a interface interativa.
+
+```bash
+$ codeon run "Explain this repository"
+```
+
+### CI
+
+Em CI, passe uma chave de API do provedor como segredo e use o modo standalone para que o servidor privado a receba.
+Por exemplo, este job do GitHub Actions revisa o checkout do repositório:
+
+```yaml
+name: Codeon review
+on: [pull_request]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --global @codeon/cli
+      - run: codeon run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+```
+
+Escolha um modelo.
+
+```bash
+$ codeon run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
+```
+
+Continue a última sessão.
+
+```bash
+$ codeon run --continue "Now handle the expired case"
+```
+
+Para usar a saída em scripts, gere um objeto JSON por linha.
+
+```bash
+$ codeon run --format json "List the TODO comments"
+```
+
+Anexe arquivos à mensagem.
+
+```bash
+$ codeon run --file src/server.ts --file src/client.ts "Review these for bugs"
+```
+
+Execute com um agente específico.
+
+```bash
+$ codeon run --agent build "Fix the failing test"
+```
+
+Continue uma sessão específica.
+
+```bash
+$ codeon run --session ses_4f2a1c "Check edge cases"
+```
+
+Aprove automaticamente permissões que não são explicitamente negadas.
+
+```bash
+$ codeon run --auto "Fix the failing test"
+```
+
+Crie a sessão como arquivada, para que execuções de script ou de CI fiquem fora das listas de sessões e da caixa de entrada. A sessão continua existindo: `codeon session list` a inclui, e você pode abri-la pelo ID.
+
+```bash
+$ codeon run --archived "Review this diff"
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon run --help
+```
+
+## mini
+
+Inicia a interface interativa mínima em vez da TUI em tela cheia.
+
+```bash
+$ codeon mini
+```
+
+Continue a última sessão.
+
+```bash
+$ codeon mini --continue
+```
+
+Comece com um modelo e um prompt inicial.
+
+```bash
+$ codeon mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
+```
+
+Continue uma sessão específica.
+
+```bash
+$ codeon mini --session ses_4f2a1c
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon mini --help
+```
+
+## session
+
+Gerencia sessões.
+
+```bash
+$ codeon session list
+```
+
+Limite a lista e imprima JSON.
+
+```bash
+$ codeon session list --max-count 20 --format json
+```
+
+Exclua uma sessão e as sessões filhas dela.
+
+```bash
+$ codeon session delete ses_9c1b08
+```
+
+Exporte os dados da sessão como JSON.
+
+```bash
+$ codeon session export ses_4f2a1c
+```
+
+Oculte dados sensíveis de transcrição e de arquivos ao exportar.
+
+```bash
+$ codeon session export ses_4f2a1c --sanitize
+```
+
+Importe dados de sessão de um arquivo JSON ou URL.
+
+```bash
+$ codeon session import session.json
+```
+
+Importe para um diretório específico.
+
+```bash
+$ codeon session import session.json --directory ~/code/project
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon session --help
+```
+
+## auth
+
+Gerencia provedores de IA e credenciais.
+
+```bash
+$ codeon auth list
+```
+
+Liste-os como JSON.
+
+```bash
+$ codeon auth list --format json
+```
+
+Entre em um provedor.
+
+```bash
+$ codeon auth login anthropic
+```
+
+Entre com um método de autenticação específico.
+
+```bash
+$ codeon auth login anthropic --method key
+```
+
+Saia de uma conta salva.
+
+```bash
+$ codeon auth logout anthropic work
+```
+
+Troque a conta ativa de uma integração.
+
+```bash
+$ codeon auth switch anthropic work
+```
+
+Exporte as credenciais salvas e importe-as em outra máquina. O arquivo contém segredos.
+
+```bash
+$ codeon auth export anthropic > credentials.json
+$ codeon auth import credentials.json
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon auth --help
+```
+
+## models
+
+Lista todos os modelos disponíveis.
+
+```bash
+$ codeon models
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon models --help
+```
+
+## mcp
+
+Gerencia servidores MCP (Model Context Protocol).
+
+```bash
+$ codeon mcp list
+```
+
+Adicione um servidor remoto.
+
+```bash
+$ codeon mcp add context7 --url https://mcp.context7.com/mcp
+```
+
+Adicione um servidor local à configuração global.
+
+```bash
+$ codeon mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
+```
+
+Adicione um servidor local com uma variável de ambiente.
+
+```bash
+$ codeon mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
+```
+
+Adicione um servidor remoto com um cabeçalho.
+
+```bash
+$ codeon mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
+```
+
+Autentique-se em um servidor remoto compatível com OAuth.
+
+```bash
+$ codeon mcp auth sentry
+```
+
+Remova as credenciais OAuth armazenadas de um servidor.
+
+```bash
+$ codeon mcp logout sentry
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon mcp --help
+```
+
+## plugin
+
+Gerencia plugins.
+
+```bash
+$ codeon plugin list
+```
+
+Inclua plugins de servidor integrados.
+
+```bash
+$ codeon plugin list --builtin
+```
+
+Instale um plugin e adicione-o à configuração global.
+
+```bash
+$ codeon plugin add @example/codeon-tui
+```
+
+Procure atualizações de plugins distribuídos como pacotes.
+
+```bash
+$ codeon plugin check
+```
+
+Atualize plugins distribuídos como pacotes.
+
+```bash
+$ codeon plugin update
+```
+
+Remova um plugin da configuração global.
+
+```bash
+$ codeon plugin remove @example/codeon-tui
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon plugin --help
+```
+
+## stats
+
+Mostra estatísticas de uso compartilháveis.
+
+```bash
+$ codeon stats
+```
+
+Mostre os últimos 7 dias.
+
+```bash
+$ codeon stats --days 7
+```
+
+Mostre o uso por modelo.
+
+```bash
+$ codeon stats --models
+```
+
+Mostre detalhes de custo e tokens.
+
+```bash
+$ codeon stats --cost
+```
+
+Imprima JSON em vez de um relatório.
+
+```bash
+$ codeon stats --json
+```
+
+Mostre apenas o projeto atual.
+
+```bash
+$ codeon stats --project .
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon stats --help
+```
+
+## serve
+
+Inicia a API e o servidor web. Consulte [Web](/cli/web).
+
+```bash
+$ codeon serve
+```
+
+Escute em todas as interfaces em uma porta fixa.
+
+```bash
+$ codeon serve --hostname 0.0.0.0 --port 4096
+```
+
+Permita um cliente de navegador de outra origem.
+
+```bash
+$ codeon serve --cors https://app.example.com
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon serve --help
+```
+
+## pair
+
+Imprime links de uso único, além de um QR code do primeiro, que conectam um navegador ou
+app ao servidor. Os links expiram após 5 minutos e funcionam uma vez.
+
+```bash
+$ codeon pair
+```
+
+Use uma URL externa nos links.
+
+```bash
+$ codeon pair --url https://dev.example.com
+```
+
+Faça o pareamento de qualquer lugar por um endereço remoto do OpenTunnel. Isso expõe
+o servidor à internet, então na primeira vez que ativa o acesso remoto ele explica
+isso e pede que você aceite. Consulte [Acesso remoto](/cli/web#remote-access).
+
+```bash
+$ codeon pair --remote
+```
+
+Aceite sem prompt, por exemplo em um script sem terminal.
+
+```bash
+$ codeon pair --remote --yes
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon pair --help
+```
+
+## service
+
+Gerencia o servidor em segundo plano. Consulte [Web](/cli/web).
+
+```bash
+$ codeon service start
+```
+
+Reinicie-o.
+
+```bash
+$ codeon service restart
+```
+
+Mostre o status dele.
+
+```bash
+$ codeon service status
+```
+
+Pare-o.
+
+```bash
+$ codeon service stop
+```
+
+Leia uma configuração.
+
+```bash
+$ codeon service get hostname
+```
+
+Defina uma configuração.
+
+```bash
+$ codeon service set hostname 0.0.0.0
+```
+
+Permita uma origem CORS extra.
+
+```bash
+$ codeon service set cors https://app.example.com
+```
+
+Passe uma variável de ambiente ao processo do servidor.
+
+```bash
+$ codeon service set env CODEON_LOG_LEVEL DEBUG
+```
+
+Redefina uma configuração para o padrão.
+
+```bash
+$ codeon service unset hostname
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon service --help
+```
+
+## reload
+
+Recarrega a configuração sem reiniciar o servidor. As sessões em execução passam a usar os serviços atualizados na transição para a próxima etapa.
+
+```bash
+$ codeon reload
+```
+
+## api
+
+Faz uma requisição ao servidor em execução.
+
+```bash
+$ codeon api GET /api/session
+```
+
+Chame um ID de operação com um parâmetro de consulta.
+
+```bash
+$ codeon api session.list --param limit=10
+```
+
+Envie um corpo JSON.
+
+```bash
+$ codeon api session.create --data '{"title": "New session"}'
+```
+
+Adicione um cabeçalho de requisição.
+
+```bash
+$ codeon api GET /api/session -H "accept: application/json"
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon api --help
+```
+
+## acp
+
+Inicia um servidor Agent Client Protocol por stdin e stdout para integrações com editores. Ele roda até o cliente fechar a conexão.
+
+```bash
+$ codeon acp
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon acp --help
+```
+
+## debug
+
+Oferece ferramentas de depuração e solução de problemas.
+
+```bash
+$ codeon debug agents
+```
+
+Liste as fontes de configuração.
+
+```bash
+$ codeon debug config
+```
+
+Grave um snapshot de heap do servidor em segundo plano em execução e imprima o caminho dele.
+
+```bash
+$ codeon debug heap-dump
+```
+
+Grave o snapshot em um diretório à sua escolha.
+
+```bash
+$ codeon debug heap-dump --directory ./snapshots
+```
+
+Mostre os caminhos globais.
+
+```bash
+$ codeon debug paths
+```
+
+Imprima um único caminho.
+
+```bash
+$ codeon debug paths db
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon debug --help
+```
+
+## upgrade
+
+Atualiza o Codeon para a versão mais recente ou uma versão específica. Alias: `update`.
+
+```bash
+$ codeon upgrade
+```
+
+Atualize para uma versão específica com um gerenciador de pacotes específico.
+
+```bash
+$ codeon upgrade 2.0.21 --method bun
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon upgrade --help
+```
+
+## uninstall
+
+Interrompe os serviços em segundo plano, remove o cache global e desinstala o Codeon. Preserva os dados de sessão, a configuração e o estado.
+
+```bash
+$ codeon uninstall
+```
+
+Veja o que seria removido.
+
+```bash
+$ codeon uninstall --dry-run
+```
+
+Veja todos os subcomandos e flags.
+
+```bash
+$ codeon uninstall --help
+```

@@ -1,0 +1,21 @@
+[package]
+name = "codeon-feature-narrow"
+version = "0.0.1"
+description = "Narrow-window (<768px) layout mode, view switcher, tabs drawer, More drawer, and draggable sheets for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+harness-log = { path = "../../crates/harness-log" }
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-runtime = { path = "../../crates/codeon-runtime" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-codeon.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

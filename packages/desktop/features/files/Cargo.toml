@@ -1,0 +1,25 @@
+[package]
+name = "codeon-feature-files"
+version = "0.0.1"
+description = "Workspace file tree, file viewer, Markdown/HTML/table/Mermaid/image/video previews, link resolution, and file watcher engine for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+harness-log = { path = "../../crates/harness-log" }
+browser-policy = { path = "../../crates/browser-policy" }
+codeon-code-view = { path = "../../crates/codeon-code-view" }
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-search = { path = "../../crates/codeon-search" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit = { workspace = true, features = ["markdown", "mermaid", "math"] }
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "codeon-feature-terminal-surface"
+version = "0.0.1"
+description = "Ghostty-VT terminal pane, workspace tabs, persistence, shell integration, inline rename, find, links, and paste guard for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+browser-policy = { path = "../../crates/browser-policy" }
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-knobs.workspace = true
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+terminal = { path = "../../crates/terminal" }
+
+[lints]
+workspace = true

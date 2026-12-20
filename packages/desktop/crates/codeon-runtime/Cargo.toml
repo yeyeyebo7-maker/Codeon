@@ -1,0 +1,19 @@
+[package]
+name = "codeon-runtime"
+version = "0.0.1"
+description = "Headless runtime primitives and explicit state machines for Codeon Rune hosts"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+http = "1"
+codeon-i18n = { path = "../codeon-i18n" }
+codeon-kit = { path = "../codeon-kit" }
+rune.workspace = true
+rustc-hash.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

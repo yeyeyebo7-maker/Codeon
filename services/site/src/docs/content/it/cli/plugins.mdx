@@ -1,0 +1,62 @@
+---
+title: "Plugin CLI"
+description: "Carica nella CLI i plugin TUI configurati in Codeon e aggiungi in cli.json i plugin specifici per la CLI e le relative opzioni."
+---
+
+I plugin configurati in `codeon.json(c)` che espongono un componente TUI vengono caricati automaticamente dalla CLI. Per scoprire come
+creare plugin, vedi [Creare plugin](/build/plugins). Non devi aggiungere lo stesso pacchetto a `cli.json`. La CLI
+ottiene l'elenco dei plugin attivi dal server Codeon collegato, quindi funziona anche quando il server è remoto.
+
+Usa `cli.json` per i plugin specifici per la CLI. Questi plugin si eseguono in locale nel terminale e restano attivi quando la CLI si collega
+a un server remoto:
+
+```json title="cli.json"
+{
+  "plugins": [
+    "codeon.example",
+    "codeon.example@1.0.0",
+    "@example/codeon-tui",
+    "@example/codeon-tui@1.0.0",
+    "./plugins/status",
+    "../plugins/status",
+    "/home/user/plugins/status",
+    "file:///home/user/plugins/status"
+  ]
+}
+```
+
+Le voci vengono elaborate in ordine. Anteponi `-` a un ID o a un carattere jolly per disabilitare i plugin corrispondenti:
+
+```json title="cli.json"
+{
+  "plugins": ["*", "-codeon.notifications", "-team.*"]
+}
+```
+
+Passa le opzioni dei plugin usando la sintassi a oggetto:
+
+```json title="cli.json"
+{
+  "plugins": [
+    {
+      "package": "@example/codeon-tui",
+      "options": {
+        "compact": true
+      }
+    }
+  ]
+}
+```
+
+Codeon scopre i plugin anche nella directory di configurazione globale e nelle directory `.codeon` dei progetti. Ogni plugin usa
+la stessa struttura di un pacchetto pubblicato, con i punti di ingresso del server e della TUI tenuti insieme.
+
+```text title="Plugin discovery paths"
+<global-config>/plugins/status/index.ts
+<global-config>/plugins/status/tui.ts
+<project>/.codeon/plugins/status/index.ts
+<project>/.codeon/plugins/status/tui.ts
+```
+
+I plugin trovati in queste directory possono importare direttamente `@codeon/plugin/tui`: Codeon risolve il pacchetto a runtime. Vedi
+[Creare plugin TUI](/build/plugins/cli) per gli esempi.

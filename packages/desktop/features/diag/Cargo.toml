@@ -1,0 +1,28 @@
+[package]
+name = "codeon-feature-diag"
+version = "0.0.1"
+description = "Privacy-safe .runecap v1 diagnostic capture, offline time-travel viewer drawer, and live motion log for Codeon (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# Retained-heap attribution helper (`CaptureViewerSlot::estimated_bytes`) used when `codeon-desktop` enables `perf-monitor`.
+perf-monitor = []
+
+[dependencies]
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+rune.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-platform = { path = "../../crates/codeon-platform" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune-kit.workspace = true
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+session-view = { path = "../../crates/session-view" }
+
+[lints]
+workspace = true

@@ -1,0 +1,25 @@
+[package]
+name = "codeon-feature-notifications"
+version = "0.0.1"
+description = "System notifications, actionable permission/question toasts, coordinator, and activation helpers for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-runtime = { path = "../../crates/codeon-runtime" }
+rune.workspace = true
+rune-notify.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+win-install = { path = "../../crates/win-install", default-features = false }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+win-install = { path = "../../crates/win-install", default-features = false, features = ["runtime"] }
+
+[lints]
+workspace = true

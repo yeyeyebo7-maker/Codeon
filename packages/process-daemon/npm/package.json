@@ -1,0 +1,40 @@
+{
+  "name": "@codeon/pty",
+  "version": "0.6.1",
+  "description": "Persistent PTY service for Codeon",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anomalyco/codeon.git",
+    "directory": "packages/process-daemon/npm"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "codeon-pty": "./bin/codeon-pty.js"
+  },
+  "files": [
+    "bin",
+    "index.d.ts",
+    "index.js"
+  ],
+  "optionalDependencies": {
+    "@codeon/pty-darwin-arm64": "0.6.1",
+    "@codeon/pty-darwin-x64": "0.6.1",
+    "@codeon/pty-linux-arm64-gnu": "0.6.1",
+    "@codeon/pty-linux-arm64-musl": "0.6.1",
+    "@codeon/pty-linux-x64-gnu": "0.6.1",
+    "@codeon/pty-linux-x64-musl": "0.6.1",
+    "@codeon/pty-win32-arm64": "0.6.1",
+    "@codeon/pty-win32-x64": "0.6.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

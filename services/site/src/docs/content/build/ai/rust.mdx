@@ -1,0 +1,56 @@
+---
+title: "Rust"
+description: "Call models from Rust with codeon-ai, the Rust port of @codeon/ai."
+---
+
+`codeon-ai` is the Rust port of `@codeon/ai`, with the same providers. Its
+calls are async, so run them in a runtime such as Tokio. It needs Rust 1.88 or
+later.
+
+```sh
+cargo add codeon-ai
+```
+
+## Generate text
+
+`OpenAi::from_env()` reads `OPENAI_API_KEY`. Create a `Client` and pass a
+request to `client.text`:
+
+```rust example="basics_text.rs#docs"
+use codeon_ai::providers::openai::OpenAi;
+use codeon_ai::{Client, Request, Result};
+
+let client = Client::default_http();
+let model = OpenAi::from_env().model("gpt-4.1-mini");
+let answer = client
+    .text(Request::prompt(
+        model,
+        "Name the largest planet in one word.",
+    ))
+    .await?;
+println!("{answer}");
+```
+
+## Stream text
+
+`client.stream` returns the response as events. Text arrives in
+`StreamEvent::TextDelta` events:
+
+```rust example="basics_stream.rs#docs"
+use codeon_ai::providers::openai::OpenAi;
+use codeon_ai::{Client, Request, Result, StreamEvent};
+
+let client = Client::default_http();
+let model = OpenAi::from_env().model("gpt-4.1-mini");
+let mut stream = client
+    .stream(Request::prompt(model, "Count from 1 to 5."))
+    .await?;
+
+while let Some(event) = stream.next().await {
+    if let StreamEvent::TextDelta(delta) = event? {
+        print!("{}", delta.text);
+    }
+}
+```
+
+See [docs.rs](https://docs.rs/codeon-ai) for tools, media, and the full API.

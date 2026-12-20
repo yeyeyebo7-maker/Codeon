@@ -1,0 +1,20 @@
+[package]
+name = "codeon-code-view"
+version = "0.0.1"
+description = "Shared virtualized code and diff rendering primitives and data models for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-i18n = { path = "../codeon-i18n" }
+codeon-kit = { path = "../codeon-kit" }
+codeon-search = { path = "../codeon-search" }
+codeon-ui = { path = "../codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-codeon.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

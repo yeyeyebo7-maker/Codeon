@@ -1,0 +1,24 @@
+[package]
+name = "codeon-feature-annotations"
+version = "0.0.1"
+description = "Timeline and terminal quote toolbar, composer comment cards, floating quote-comment editor, and code/diff line comments for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-code-view = { path = "../../crates/codeon-code-view" }
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-runtime = { path = "../../crates/codeon-runtime" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-knobs.workspace = true
+rune-theme-codeon.workspace = true
+serde_json.workspace = true
+session-view = { path = "../../crates/session-view" }
+
+[lints]
+workspace = true

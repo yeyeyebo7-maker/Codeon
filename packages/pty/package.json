@@ -1,0 +1,22 @@
+{
+  "name": "@codeon/pty",
+  "version": "0.6.1",
+  "description": "Persistent PTY service for Codeon",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "codeon-pty": "./bin/codeon-pty.js"
+  },
+  "files": [
+    "bin",
+    "index.d.ts",
+    "index.js"
+  ]
+}

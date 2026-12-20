@@ -1,0 +1,21 @@
+[package]
+name = "codeon-feature-workspace-tools"
+version = "0.0.1"
+description = "New worktree branch picker, per-folder rune client MCP hub, Home session search, and full-text storage search for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-search = { path = "../../crates/codeon-search" }
+codeon-storage = { path = "../../crates/codeon-storage" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+
+[lints]
+workspace = true

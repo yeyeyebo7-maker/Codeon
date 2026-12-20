@@ -1,0 +1,170 @@
+---
+title: "Web"
+description: "Führe Codeon im Browser aus."
+---
+
+Codeon bringt eine Weboberfläche mit. Sie läuft auf demselben Server wie die TUI, ist standardmäßig verfügbar und
+passwortgeschützt.
+
+## Zugriff
+
+```bash
+$ codeon pair
+
+  Open a link to connect. Links work once and expire in 5 minutes.
+
+  http://127.0.0.1:49374/auth/connect/...
+
+  █▀▀▀▀▀█ ...
+```
+
+Wenn du einen Link im Browser öffnest, meldet er dich mit einem Session-Cookie an und lädt die Web-
+Oberfläche. Wenn du den QR-Code aus der Codeon-App scannst oder den Link in ihr Serveradressfeld einfügst,
+verbindet sich die App auf demselben Weg. Sessions dauern 30 Tage; das Ändern des Serverpassworts meldet jede Session ab.
+
+### Über SSH
+
+Wenn der Server nur auf localhost lauscht, leite seinen Port von deiner Maschine weiter
+und öffne den ausgegebenen Link lokal:
+
+```bash
+$ ssh -L 49374:127.0.0.1:49374 my-server
+```
+
+Standardmäßig lauscht der Server nur auf localhost. Sein Port hängt von der
+Plattform ab:
+
+| Plattform             | Standardport |
+| --------------------- | ------------ |
+| macOS, Linux und WSL  | 49374        |
+| Windows               | 28894        |
+
+Windows reserviert Ports ab 49152 aufwärts, und WSL-Mirrored-Networking reserviert
+einen weiteren Block darunter. Gib die aktuelle Adresse mit
+`codeon service status` aus:
+
+```bash
+$ codeon service status
+http://127.0.0.1:49374
+```
+
+Du kannst diese Konfiguration mit dem Befehl `codeon service` ändern.
+
+### Fernzugriff
+
+Kopple dein Gerät über eine Adresse von [OpenTunnel](https://github.com/anomalyco/opentunnel), um dich von überall
+aus zu verbinden:
+
+```bash
+$ codeon pair --remote
+```
+
+Beim ersten Aktivieren des entfernten Zugriffs fragt es vor dem Fortfahren nach:
+
+```text
+▲  This will expose your Codeon server to the internet.
+│  Traffic is end-to-end encrypted, and access requires your server password.
+│  To pair locally instead, run `codeon pair` without the --remote flag.
+│
+◆  Expose your server to the internet?
+│  ● Yes / ○ No
+```
+
+Ohne interaktives Terminal schlägt der Befehl fehl, es sei denn, du übergibst `--yes` zum
+Akzeptieren. Nach dem Akzeptieren überspringen spätere Läufe die Abfrage, selbst nachdem der entfernte Zugriff mit
+`codeon service set remote false` deaktiviert wurde.
+
+## Konfigurieren
+
+Setze jede Option mit `codeon service set`:
+
+```bash
+# Listen on every network interface
+$ codeon service set hostname 0.0.0.0
+
+# Use a fixed port instead of the channel default
+$ codeon service set port 49374
+
+# Replace the generated password
+$ codeon service set password "a-long-secret"
+
+# Allow a web client served from another origin
+$ codeon service set cors https://app.example.com,https://other.example.com
+
+# Pass an environment variable to the server process
+$ codeon service set env CODEON_LOG_LEVEL DEBUG
+```
+
+Das Ändern einer Einstellung stoppt den Hintergrundserver. Starte ihn erneut, um die neue Konfiguration anzuwenden:
+
+```bash
+$ codeon service start
+```
+
+## Standalone
+
+`codeon serve` führt denselben Server im Vordergrund aus, statt über den
+gemeinsamen Hintergrunddienst.
+
+```bash
+$ codeon serve --hostname 0.0.0.0 --port 4096
+server listening on http://0.0.0.0:4096
+server password <password>
+```
+
+Nutze es, wenn du:
+
+- Codeon auf einem gemeinsam genutzten, immer laufenden oder entfernten Host betreiben und dann Clients mit
+  `codeon --server <url>` verbinden willst.
+- Hostname, Port und CORS-Origins für einen einzelnen Prozess steuern willst.
+- unter einem Supervisor wie systemd, Docker oder einer anderen Umgebung laufen willst, die einen
+  Vordergrundprozess erwartet.
+- einen eigenen Server statt des gemeinsamen Hintergrunddienstes behalten willst.
+
+Verbinde einen Client über `--server` mit diesem Server:
+
+```bash
+$ codeon --server http://127.0.0.1:4096
+```
+
+### Authentifizierung
+
+Setze `CODEON_PASSWORD`, um ein festes Passwort statt eines generierten zu verwenden. Dieselbe
+Variable gibt `codeon --server` das Passwort.
+
+```bash
+$ CODEON_PASSWORD="a-long-secret" codeon serve --port 4096
+$ CODEON_PASSWORD="a-long-secret" codeon --server http://127.0.0.1:4096
+```
+
+Andere HTTP-Clients nutzen Basic Auth. Der Benutzername ist immer `codeon`, und nur
+das Passwort lässt sich ändern.
+
+```bash
+$ curl -u codeon:a-long-secret http://127.0.0.1:4096/api/info
+```
+
+`codeon service set password` gilt nur für den verwalteten Hintergrunddienst. `codeon serve` liest
+`CODEON_PASSWORD`. Ist die Variable nicht gesetzt, erzeugt der Server bei jedem Start ein neues Passwort.
+
+### Docker
+
+Zu jedem Release erscheint ein Image unter `ghcr.io/anomalyco/codeon` mit der Versionsnummer als Tag. Der
+Entrypoint des Images ist `codeon` und startet die TUI. Übergib deshalb `serve`. Binde den Server an `0.0.0.0`:
+Die Standardadresse `127.0.0.1` ist nur im Container erreichbar.
+
+```bash
+$ docker run -d --name codeon -p 4096:4096 \
+    -e CODEON_PASSWORD="a-long-secret" \
+    -e ANTHROPIC_API_KEY \
+    -v codeon-data:/root/.local/share/codeon \
+    -v codeon-config:/root/.config/codeon \
+    -v "$PWD":/workspace -w /workspace \
+    ghcr.io/anomalyco/codeon:<version> serve --hostname 0.0.0.0 --port 4096
+```
+
+- Setze `CODEON_PASSWORD`, damit das Passwort bei Neustarts gleich bleibt.
+- Binde das Datenverzeichnis `/root/.local/share/codeon` ein. Dort liegt die Datenbank mit deinen Sessions, die sonst
+  mit dem Container verloren gehen. Binde auch das Konfigurationsverzeichnis `/root/.config/codeon` ein, um deine
+  globale Konfiguration zu behalten.
+- Prüfe mit `curl -u codeon:a-long-secret http://127.0.0.1:4096/api/info`, ob der Server bereit ist.

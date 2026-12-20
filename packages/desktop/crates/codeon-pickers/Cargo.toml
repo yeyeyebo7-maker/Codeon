@@ -1,0 +1,23 @@
+[package]
+name = "codeon-pickers"
+version = "0.0.1"
+description = "Embeddable Codeon composer agent, model, preset, effort, speed, and project pickers for Rune apps"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-i18n = { path = "../codeon-i18n" }
+codeon-kit = { path = "../codeon-kit" }
+codeon-search = { path = "../codeon-search" }
+codeon-ui = { path = "../codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-knobs.workspace = true
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+serde = "1"
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,207 @@
+[package]
+name = "codeon-desktop"
+version = "0.0.1"
+description = "Codeon (Rune), the native Rune desktop client for Codeon"
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "codeon_desktop"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[[bin]]
+name = "codeon-desktop"
+path = "src/main.rs"
+test = false
+
+[features]
+default = ["embed-plugins", "knobs", "office", "perf-monitor", "stories"]
+# Precompiles built-in plugin JS/TS modules and wasm32 host chunks to `.psbc` in `build.rs`.
+# Local native debug builds (and local non-packaged release/perf builds with
+# `CODEON_RUNE_DISK_BUILTINS=1`) omit it via `--no-default-features` so Cargo skips the host-side
+# `rune-psychoscript` / `oxc_*` / `serde_json` build and loads plugins directly from `plugins/` on disk.
+embed-plugins = ["dep:codeon-plugin-spec", "dep:rune-psychoscript", "dep:rune-toml", "dep:serde_json"]
+# Word, Excel and PowerPoint previews (`office`): lazy-downloaded standalone `codeon-office-engine`
+# sidecar and WGPU bitmap compositor. A build without it shows Office files as binary.
+office = ["dep:codeon-feature-office"]
+# Live GPU performance monitor panel and trace export (`rune-perf-monitor`).
+perf-monitor = ["dep:rune-perf-monitor", "codeon-feature-browser/perf-monitor", "codeon-feature-cold-pack/perf-monitor", "codeon-feature-diag/perf-monitor", "codeon-feature-export-logs/perf-monitor", "codeon-feature-mcp-apps/perf-monitor", "codeon-feature-plugin-boot/perf-monitor", "codeon-feature-tab-preview/perf-monitor", "codeon-feature-tick-cadence/perf-monitor"]
+# Standalone storybook modules under `stories/{composer,shell,timeline}/`.
+stories = ["codeon-feature-automations/stories"]
+# The embedded browser's engine. Enabled on macOS, Windows and Linux below.
+browser = ["browser-pane/engine", "codeon-feature-export-logs/browser"]
+# Harness builds: the browser engine install's injected faults (CODEON_BROWSER_FAULT_DISK_FULL).
+browser-faults = ["browser-pane/faults"]
+# Measuring builds: heap dumps by allocation site, with the GPU's allocations, each plugin VM's
+# JS heap and SQLite's (procwatch `alloc-sites`).
+alloc-sites = ["procwatch/alloc-sites", "rune/alloc-sites"]
+# Per-frame stage timings for a live window, written to RUNE_FRAME_LOG (a diagnostic build).
+frame-profile = ["rune/frame-profile"]
+# The ⌥⇧⌘K tuning layer.
+knobs = ["rune-knobs/panel"]
+# Opt-in zero-backend browser playground preview (`apps/web` `--features playground`).
+web-preview = ["knobs", "perf-monitor"]
+
+[dependencies]
+base64.workspace = true
+net-trust = { path = "../../crates/net-trust" }
+url.workspace = true
+browser-policy = { path = "../../crates/browser-policy" }
+harness-log = { path = "../../crates/harness-log" }
+codeon-code-view = { path = "../../crates/codeon-code-view" }
+codeon-feature-annotations = { path = "../../features/annotations" }
+codeon-feature-automations = { path = "../../features/automations" }
+codeon-feature-browser = { path = "../../features/browser" }
+codeon-feature-cold-pack = { path = "../../features/cold-pack" }
+codeon-feature-composer-input = { path = "../../features/composer-input" }
+codeon-feature-connect = { path = "../../features/connect" }
+codeon-feature-diag = { path = "../../features/diag" }
+codeon-feature-files = { path = "../../features/files" }
+codeon-feature-find = { path = "../../features/find" }
+codeon-feature-history = { path = "../../features/history" }
+codeon-feature-inbox = { path = "../../features/inbox" }
+codeon-feature-mcp = { path = "../../features/mcp" }
+codeon-feature-mcp-apps = { path = "../../features/mcp-apps" }
+codeon-feature-mentions = { path = "../../features/mentions" }
+codeon-feature-narrow = { path = "../../features/narrow" }
+codeon-feature-notifications = { path = "../../features/notifications" }
+codeon-feature-office = { path = "../../features/office", optional = true }
+codeon-feature-panels = { path = "../../features/panels" }
+codeon-feature-plugin-boot = { path = "../../features/plugin-boot" }
+codeon-feature-plugin-dormancy = { path = "../../features/plugin-dormancy" }
+codeon-feature-projects = { path = "../../features/projects" }
+codeon-feature-restore = { path = "../../features/restore" }
+codeon-feature-review = { path = "../../features/review" }
+codeon-feature-session-menu = { path = "../../features/session-menu" }
+codeon-feature-settings = { path = "../../features/settings" }
+codeon-feature-subagents = { path = "../../features/subagents" }
+codeon-feature-switcher = { path = "../../features/switcher" }
+codeon-feature-tab-preview = { path = "../../features/tab-preview" }
+codeon-feature-terminal-surface = { path = "../../features/terminal-surface" }
+codeon-feature-tick-cadence = { path = "../../features/tick-cadence" }
+codeon-feature-timeline-extras = { path = "../../features/timeline-extras" }
+codeon-feature-tips = { path = "../../features/tips" }
+codeon-feature-windows = { path = "../../features/windows" }
+codeon-feature-workspace-tools = { path = "../../features/workspace-tools" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-pickers = { path = "../../crates/codeon-pickers" }
+codeon-platform = { path = "../../crates/codeon-platform" }
+codeon-servers = { path = "../../crates/codeon-servers" }
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-runtime = { path = "../../crates/codeon-runtime" }
+codeon-search = { path = "../../crates/codeon-search" }
+codeon-storage = { path = "../../crates/codeon-storage" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+codeon-plugin-runtime = { path = "../../crates/codeon-plugin-runtime" }
+codeon-plugin-spec = { path = "../../crates/codeon-plugin-spec" }
+project-icon = { path = "../../crates/project-icon" }
+rune-knobs.workspace = true
+rune-notify.workspace = true
+rune-parts = { path = "../../crates/rune-parts", features = ["view"] }
+# The plugins (`plugin_host`), run on PsychoScript (JS). Precompiled-bytecode runtime only on
+# wasm32 (drops all 15 oxc_* crates from app_bg.wasm); native desktop re-enables `compiler` below.
+rune-psychoscript = { workspace = true, default-features = false, features = ["runtime", "serde"] }
+rune-register.workspace = true
+rune = { workspace = true, features = ["split"] }
+rune-kit = { workspace = true, features = ["markdown", "mermaid", "math", "chart"] }
+rune-perf-monitor = { workspace = true, optional = true }
+rune-sha.workspace = true
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+serde = { version = "1", features = ["derive"] }
+session-view = { path = "../../crates/session-view" }
+terminal = { path = "../../crates/terminal" }
+
+# Native desktop dependencies and Rune's agent tooling (`--snap`, `--tree`, `--script`, `--html`, ...) in
+# release builds too, as before Rune #834: the harnesses run release builds; `keys-overlay` keeps `--pointer`
+# and `--keys` there (Rune #857). Not in a page, where they would only add to the module.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rune-drive = { path = "../../crates/rune-drive" }
+browser-extensions = { path = "../../crates/browser-extensions" }
+browser-pane = { path = "../../crates/browser-pane" }
+# Random ids and passwords for plugins (System:RandomId, the askpass token).
+getrandom = "0.4"
+hex-client = { path = "../../crates/hex-client" }
+jpeg-encoder = { version = "0.6", default-features = false, features = ["std"] }
+codeon-feature-dictation = { path = "../../features/dictation" }
+codeon-feature-egg = { path = "../../features/egg" }
+codeon-feature-export-logs = { path = "../../features/export-logs" }
+codeon-feature-open-in = { path = "../../features/open-in" }
+codeon-feature-updater = { path = "../../features/updater" }
+procwatch.workspace = true
+# `wgsl-compiler` stays on across all native desktop targets for runtime custom WGSL shaders
+# (`office` `blit.wgsl`, `egg` `egg.wgsl`/`pins.wgsl`, and desktop plugin `Shaders`);
+# `metal-backend`/`metal-wgsl-compiler` (macOS), `dbus` (Linux), and `x11` (Linux/BSD) live in
+# their target-OS sections below.
+rune = { workspace = true, features = ["aat", "accessibility", "autohint", "avif", "bmp", "gif", "icc", "ico", "jpeg", "keys-overlay", "native-file-dialog", "png", "svg", "svg-raster", "tooling", "tt-hinting", "webp", "wgsl-compiler"] }
+rune-codecs.workspace = true
+rune-deflate.workspace = true
+rune-jpeg.workspace = true
+rune-mac.workspace = true
+rune-psychoscript = { workspace = true, default-features = false, features = ["runtime", "compiler", "serde"] }
+ureq = { workspace = true, features = ["rustls"] }
+# The build's identity everywhere; its install, uninstall and update registration on Windows.
+win-install = { path = "../../crates/win-install", default-features = false }
+
+# `mimalloc` stays the global allocator on Linux (and other non-Apple Unix targets); Windows uses
+# `std::alloc::System` backed by `SegmentHeap` (`apps/desktop/assets/windows/app.manifest`, #2685),
+# and macOS uses `std::alloc::System` backed by `libmalloc` / `xzone_malloc` so Rust shares one
+# 16 KiB-scavenging heap with AppKit/CoreText/Metal instead of pinning 64 KiB–4 MiB mimalloc slices.
+[target.'cfg(all(not(target_arch = "wasm32"), not(any(target_os = "windows", target_os = "macos"))))'.dependencies]
+mimalloc = { version = "0.1", default-features = false }
+# X11 windowing, clipboard, and XWayland overlay support on Linux and the BSDs.
+rune = { workspace = true, features = ["x11"] }
+
+# Browser (`wasm32`) equivalents used by desktop's own cross-target modules (ureq-web, audio
+# playback, page sign-out, and wasm_js getrandom). `apps/desktop/src/lib.rs` embeds Inter and
+# IBM Plex Mono directly on wasm32, so Rune's `embedded-fonts` faces are unreachable.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }
+js-sys = "0.3"
+ureq-web = { path = "../../crates/ureq-web" }
+rqrr = { version = "0.11", default-features = false }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["EventTarget", "HtmlAudioElement", "HtmlMediaElement", "Performance", "Window"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+browser-pane = { path = "../../crates/browser-pane", features = ["engine"] }
+# Direct native Metal backend and runtime WGSL->MSL compiler, Ogg and Opus audio tracks in videos
+# (which AVPlayer can't play; Rune decodes them), and `wgpu-metal-fallback` so
+# `RUNE_GPU_BACKEND=wgpu` stays available without a rebuild.
+rune = { workspace = true, features = ["metal-backend", "metal-wgsl-compiler", "ogg-audio", "wgpu-metal-fallback"] }
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+browser-pane = { path = "../../crates/browser-pane", features = ["engine"] }
+# D-Bus desktop services (portals, tray, global shortcuts, Secret Service) plus OpenGL/GLES
+# fallback and `RUNE_GPU_BACKEND=gl`/`gles` on Linux machines without hardware Vulkan.
+rune = { workspace = true, features = ["dbus", "gles"] }
+libc = "0.2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+browser-pane = { path = "../../crates/browser-pane", features = ["engine"] }
+# Windows Media Foundation and WASAPI playback, probing, thumbnails, audio I/O, and recording.
+rune = { workspace = true, features = ["windows-media"] }
+win-install = { path = "../../crates/win-install", default-features = false, features = ["runtime"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_Storage_FileSystem", "Win32_System_Console", "Win32_System_DataExchange", "Win32_System_Diagnostics_Debug", "Win32_System_Diagnostics_ToolHelp", "Win32_System_IO", "Win32_System_JobObjects", "Win32_System_LibraryLoader", "Win32_System_Memory", "Win32_System_Pipes", "Win32_System_Power", "Win32_System_ProcessStatus", "Win32_System_SystemInformation", "Win32_System_SystemServices", "Win32_System_Threading", "Win32_System_WindowsProgramming", "Win32_UI_Controls", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+# The exe's icon, version and manifest resources on Windows.
+win-install = { path = "../../crates/win-install", default-features = false, features = ["resources"] }
+# Built-in plugin manifest types + TOML parser for emitting pre-parsed JSON manifests at build time.
+# Optional (gated behind `embed-plugins`) under their canonical names so `rune-psychoscript` and
+# `serde_json` stay `workspace = true` (Cargo disallows `package = "..."` alongside `workspace = true`).
+codeon-plugin-spec = { path = "../../crates/codeon-plugin-spec", optional = true }
+rune-toml = { workspace = true, optional = true }
+# The built-in plugins' `locales/*.json` and wasm32 pack index (`embed_plugins.rs`, `web_plugins.rs`).
+serde_json = { workspace = true, optional = true }
+# Precompiles built-in plugin JS modules and host JS chunks to `.psbc` bytecode at build time (zero-GUI feature set).
+rune-psychoscript = { workspace = true, default-features = false, features = ["compiler"], optional = true }
+
+[lints]
+workspace = true

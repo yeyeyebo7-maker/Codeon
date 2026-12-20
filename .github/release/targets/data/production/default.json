@@ -1,0 +1,39 @@
+{
+  "name": "codeon-data-production",
+  "compatibilityDate": "2026-07-25",
+  "compatibilityFlags": ["nodejs_compat"],
+  "triggers": [
+    { "type": "fetch", "pattern": "codeon.ai/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/en/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/zh/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/zht/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/ko/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/de/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/es/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/fr/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/it/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/da/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/ja/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/pl/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/ru/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/uk/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/ar/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/no/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/br/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/th/data*", "zone": "codeon.ai" },
+    { "type": "fetch", "pattern": "codeon.ai/tr/data*", "zone": "codeon.ai" }
+  ],
+  "observability": { "enabled": true },
+  "workersDev": false,
+  "previewUrls": false,
+  "env": {
+    "ASSETS": { "type": "assets" },
+    "OG_WORKER": { "type": "worker", "worker": "codeon-data-og-production" },
+    "STAGE": { "type": "text", "value": "production" },
+    "PUBLIC_URL": { "type": "text", "value": "https://codeon.ai/data" },
+    "DATA_DATABASE_HOST": { "type": "secret" },
+    "DATA_DATABASE_USERNAME": { "type": "secret" },
+    "DATA_DATABASE_PASSWORD": { "type": "secret" }
+  },
+  "manifest": { "type": "partial", "mainModule": "index.mjs", "modules": {} }
+}

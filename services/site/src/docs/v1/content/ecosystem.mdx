@@ -1,0 +1,74 @@
+---
+title: Ecosystem
+description: Projects and integrations built with Codeon.
+---
+
+A collection of community projects built on Codeon.
+
+:::note
+Want to add your Codeon related project to this list? Submit a PR.
+:::
+
+You can also check out [awesome-codeon](https://github.com/awesome-codeon/awesome-codeon) and [codeon.cafe](https://codeon.cafe), a community that aggregates the ecosystem and community.
+
+---
+
+## Plugins
+
+| Name                                                                                               | Description                                                                                                                      |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| [codeon-daytona](https://github.com/daytona/integrations/tree/main/packages/codeon-plugin)     | Automatically run Codeon sessions in isolated Daytona sandboxes with git sync and live previews                                |
+| [codeon-helicone-session](https://github.com/H2Shami/codeon-helicone-session)                  | Automatically inject Helicone session headers for request grouping                                                               |
+| [codeon-type-inject](https://github.com/nick-vi/codeon-type-inject)                            | Auto-inject TypeScript/Svelte types into file reads with lookup tools                                                            |
+| [codeon-openai-codex-auth](https://github.com/numman-ali/codeon-openai-codex-auth)             | Use your ChatGPT Plus/Pro subscription instead of API credits                                                                    |
+| [codeon-dynamic-context-pruning](https://github.com/Tarquinen/codeon-dynamic-context-pruning)  | Optimize token usage by pruning obsolete tool outputs                                                                            |
+| [codeon-vibeguard](https://github.com/inkdust2021/codeon-vibeguard)                            | Redact secrets/PII into VibeGuard-style placeholders before LLM calls; restore locally                                           |
+| [codeon-websearch-cited](https://github.com/ghoulr/codeon-websearch-cited.git)                 | Add native websearch support for supported providers with Google grounded style                                                  |
+| [codeon-pty](https://github.com/shekohex/codeon-pty.git)                                       | Enables AI agents to run background processes in a PTY, send interactive input to them.                                          |
+| [codeon-shell-strategy](https://github.com/JRedeker/codeon-shell-strategy)                     | Instructions for non-interactive shell commands - prevents hangs from TTY-dependent operations                                   |
+| [codeon-wakatime](https://github.com/angristan/codeon-wakatime)                                | Track Codeon usage with Wakatime                                                                                               |
+| [codeon-md-table-formatter](https://github.com/franlol/codeon-md-table-formatter/tree/main)    | Clean up markdown tables produced by LLMs                                                                                        |
+| [codeon-morph-fast-apply](https://github.com/JRedeker/codeon-morph-fast-apply)                 | 10x faster code editing with Morph Fast Apply API and lazy edit markers                                                          |
+| [codeon-morph-plugin](https://github.com/morphllm/codeon-morph-plugin)                         | Fast Apply editing, WarpGrep codebase search, and context compaction via Morph                                                   |
+| [oh-my-codeon](https://github.com/code-yeongyu/oh-my-codeon)                                   | Background agents, pre-built LSP/AST/MCP tools, curated agents, Claude Code compatible                                           |
+| [codeon-notifier](https://github.com/mohak34/codeon-notifier)                                  | Desktop notifications and sound alerts for permission, completion, and error events                                              |
+| [codeon-zellij-namer](https://github.com/24601/codeon-zellij-namer)                            | AI-powered automatic Zellij session naming based on Codeon context                                                             |
+| [codeon-supermemory](https://github.com/supermemoryai/codeon-supermemory)                      | Persistent memory across sessions using Supermemory                                                                              |
+| [@plannotator/codeon](https://github.com/backnotprop/plannotator/tree/main/apps/codeon-plugin) | Interactive plan review with visual annotation and private/offline sharing                                                       |
+| [@openspoon/subtask2](https://github.com/spoons-and-mirrors/subtask2)                              | Extend codeon /commands into a powerful orchestration system with granular flow control                                        |
+| [codeon-scheduler](https://github.com/different-ai/codeon-scheduler)                           | Schedule recurring jobs using launchd (Mac) or systemd (Linux) with cron syntax                                                  |
+| [codeon-conductor](https://github.com/derekbar90/codeon-conductor)                             | Protocol-Driven Workflow: Automation of the Context -> Spec -> Plan -> Implement lifecycle.                                      |
+| [micode](https://github.com/vtemian/micode)                                                        | Structured Brainstorm → Plan → Implement workflow with session continuity                                                        |
+| [octto](https://github.com/vtemian/octto)                                                          | Interactive browser UI for AI brainstorming with multi-question forms                                                            |
+| [codeon-sentry-monitor](https://github.com/stolinski/codeon-sentry-monitor)                    | Trace and debug your AI agents with Sentry AI Monitoring                                                                         |
+| [codeon-firecrawl](https://github.com/firecrawl/codeon-firecrawl)                              | Web scraping, crawling, and search via the Firecrawl CLI                                                                         |
+| [codeon-jfrog-plugin](https://github.com/jfrog/codeon-jfrog-plugin)                            | JFrog Plugin for seamless integration of Codeon users to JFrog platform                                                        |
+| [codeon-goal-plugin](https://github.com/willytop8/Codeon-goal-plugin)                          | Session-scoped `/goal` workflow that keeps objectives in context and auto-continues until complete                               |
+| [@tavily/codeon-plugin](https://github.com/tavily-ai/skills/tree/main/.codeon-plugin)          | Web search, extraction, crawling, and deep research via the Tavily CLI                                                           |
+| [codeon-supabase](https://github.com/supabase-community/codeon-supabase)                       | Supabase plugin for Codeon: account login, Management API tools, bundled Supabase agent skills, and guided Supabase MCP setup. |
+
+---
+
+## Projects
+
+| Name                                                                                       | Description                                                      |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| [kimaki](https://kimaki.dev)                                                               | Discord bot to control Codeon sessions, built on the SDK       |
+| [codeon.nvim](https://github.com/NickvanDyke/codeon.nvim)                              | Neovim plugin for editor-aware prompts, built on the API         |
+| [portal](https://github.com/hosenur/portal)                                                | Mobile-first web UI for Codeon over Tailscale/VPN              |
+| [codeon.nvim](https://github.com/sudo-tee/codeon.nvim)                                 | Neovim frontend for codeon - a terminal-based AI coding agent  |
+| [ai-sdk-provider-codeon-sdk](https://github.com/ben-vargas/ai-sdk-provider-codeon-sdk) | Vercel AI SDK provider for using Codeon via @codeon-ai/sdk   |
+| [OpenChamber](https://github.com/btriapitsyn/openchamber)                                  | Web / Desktop App and VS Code Extension for Codeon             |
+| [Codeon-Obsidian](https://github.com/mtymek/codeon-obsidian)                           | Obsidian plugin that embeds Codeon in Obsidian's UI            |
+| [OpenWork](https://github.com/different-ai/openwork)                                       | An open-source alternative to Claude Cowork, powered by Codeon |
+| [ocx](https://github.com/kdcokenny/ocx)                                                    | Codeon extension manager with portable, isolated profiles.     |
+| [CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad)                                   | Desktop, Web, Mobile and Remote Client App for Codeon          |
+
+---
+
+## Agents
+
+| Name                                                              | Description                                                  |
+| ----------------------------------------------------------------- | ------------------------------------------------------------ |
+| [Agentic](https://github.com/Cluster444/agentic)                  | Modular AI agents and commands for structured development    |
+| [codeon-agents](https://github.com/darrenhinde/codeon-agents) | Configs, prompts, agents, and plugins for enhanced workflows |

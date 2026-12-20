@@ -1,0 +1,31 @@
+[package]
+name = "codeon-feature-automations"
+version = "0.0.1"
+description = "Automations surface, multi-server polling and mutation source, edit/delete dialogs, and schedule formatting for Codeon (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# Long-prompt fixture rows used by `apps/desktop`'s Automations scenes and stories.
+stories = []
+
+[dependencies]
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-runtime = { path = "../../crates/codeon-runtime" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+session-view = { path = "../../crates/session-view" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+
+[lints]
+workspace = true

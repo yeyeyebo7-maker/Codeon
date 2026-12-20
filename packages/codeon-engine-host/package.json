@@ -1,0 +1,21 @@
+{
+  "name": "@codeon/engine-host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Codeon engine host: a Bun process that embeds the Codeon SDK.",
+  "scripts": {
+    "start": "bun src/index.ts",
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json"
+  },
+  "dependencies": {
+    "@codeon/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "@types/mime-types": "3.0.1",
+    "@types/node": "catalog:",
+    "typescript": "6.0.3"
+  }
+}

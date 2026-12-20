@@ -1,0 +1,23 @@
+[package]
+name = "codeon-feature-restore"
+version = "0.0.1"
+description = "Window state restoration, composer drafts, blob attachments, timeline places, boot previews, offline transcript copies, and draft undo persistence for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-runtime = { path = "../../crates/codeon-runtime" }
+codeon-servers = { path = "../../crates/codeon-servers" }
+codeon-storage = { path = "../../crates/codeon-storage" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rustc-hash.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

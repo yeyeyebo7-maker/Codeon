@@ -1,0 +1,95 @@
+---
+title: "Przegląd SDK"
+description: "Osadź Codeon w swojej aplikacji przez @codeon/sdk, który udostępnia API w pamięci bez nasłuchu HTTP."
+---
+
+`@codeon/sdk` osadza Codeon bezpośrednio w Twojej aplikacji. W przeciwieństwie do
+[klienta sieciowego](/build/client) składa serwer Codeon i kieruje wywołania API przez jego router HTTP w pamięci.
+Nie otwiera nasłuchu HTTP, a wywołania między klientem a serwerem nie przechodzą przez sieć.
+
+W przypadku Cloudflare Durable Objects zobacz [przewodnik po Cloudflare](/build/sdk/cloudflare).
+
+Zainstaluj SDK:
+
+```sh
+bun add @codeon/sdk
+```
+
+## Tworzenie hosta
+
+`Codeon.create()` zwraca host, za którego cykl życia odpowiada kod wywołujący. Użyj `await using`, aby zwolnić jego
+router, usługi Location, fibry i rejestracje pluginów związane z jego zakresem:
+
+```ts
+import { Codeon } from "@codeon/sdk"
+
+await using codeon = await Codeon.create()
+const session = await codeon.sessions.create({
+  location: { directory: "/workspace" },
+})
+
+await codeon.sessions.prompt({
+  sessionID: session.id,
+  text: "Review the current changes",
+})
+```
+
+Wywołaj jawnie `await codeon.close()`, gdy jawne zarządzanie zasobami nie jest dostępne.
+
+Osadzony host używa tych samych wartości Promise, deklarowanych błędów, opcji żądań i strumieni `AsyncIterable` co
+`@codeon/client`. Udostępnia pełny wygenerowany klient i dodaje wygodne aliasy `sessions` i `events` dla grup sesji
+i zdarzeń.
+
+## Worktree
+
+Operacje worktree wymagają `projectID`. Tworzenie i odświeżanie wczytują konfigurację i pluginy z zapisanego
+kanonicznego checkoutu projektu. Lista odczytuje tylko zapisany spis; usuwanie aktywuje kanoniczne pluginy i używa
+zapisanej strategii, kończąc się błędem, jeśli strategia jest niedostępna.
+
+```ts
+const projectID = session.projectID
+const worktree = await codeon.worktree.create({ projectID, name: "task" })
+await codeon.worktree.refresh({ projectID })
+await codeon.worktree.remove({ projectID, directory: worktree.directory, force: false })
+```
+
+Odświeżanie odkrywa worktree we znanych korzeniach checkoutów, używając wszystkich dostępnych strategii. Zarejestruj
+własną strategię przez [transformację worktree pluginu](/build/plugins/server#worktrees).
+
+## Strumień zdarzeń
+
+```ts
+for await (const event of codeon.events.subscribe()) {
+  console.log(event.type)
+}
+```
+
+Przekaż `AbortSignal` przez wygenerowane opcje żądania albo opuść iterację, aby anulować treść odpowiedzi.
+
+## Dostosowywanie
+
+Dostosuj instancję Codeon, rejestrując pluginy. Przekaż pluginy do `Codeon.create()`, aby dostosować agentów,
+modele, narzędzia i inne zachowania przy starcie osadzonego hosta:
+
+```ts
+import { Plugin } from "@codeon/plugin"
+import { Codeon } from "@codeon/sdk"
+
+const plugin = Plugin.define({
+  id: "customize-agent",
+  async setup(ctx) {
+    await ctx.agent.transform((agents) => {
+      agents.update("build", (agent) => {
+        agent.description = "Builds features and fixes bugs for our team"
+      })
+    })
+  },
+})
+
+await using codeon = await Codeon.create({ plugins: [plugin] })
+```
+
+Wywołaj `await codeon.plugin(plugin)`, aby zarejestrować kolejny plugin po starcie.
+
+Pełną dokumentację hooków, transformacji, narzędzi i kontekstu pluginów znajdziesz w
+[dokumentacji pluginów](/build/plugins/server).

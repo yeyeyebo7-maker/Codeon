@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "codeon-files",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "env": {
+    "dev": {
+      "name": "codeon-dev-files",
+      "account_id": "d8e944f537ceef3f06a5bd3aec1d7a53",
+      "vars": { "STAGE": "dev" },
+      "routes": [{ "pattern": "dev.codeon.ai/files/*", "zone_name": "dev.codeon.ai" }],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "codeon-dev-files" }],
+    },
+    "production": {
+      "name": "codeon-production-files",
+      "vars": { "STAGE": "production" },
+      "routes": [{ "pattern": "codeon.ai/files/*", "zone_name": "codeon.ai" }],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "codeon-production-files" }],
+    },
+  },
+}

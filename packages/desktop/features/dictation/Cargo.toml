@@ -1,0 +1,19 @@
+[package]
+name = "codeon-feature-dictation"
+version = "0.0.1"
+description = "Hex voice dictation state machine, presence watcher, and composer toolbar controls for Codeon (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+harness-log = { path = "../../crates/harness-log" }
+hex-client = { path = "../../crates/hex-client" }
+notify = "8"
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+
+[lints]
+workspace = true

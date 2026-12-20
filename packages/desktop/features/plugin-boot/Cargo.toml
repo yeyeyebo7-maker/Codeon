@@ -1,0 +1,22 @@
+[package]
+name = "codeon-feature-plugin-boot"
+version = "0.0.1"
+description = "Staged plugin boot, on-demand deferred adoption, wasm32 single-flight pacing, and parent plugin-root watching for Codeon (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# `PluginRootWatcher::estimated_bytes` heap attribution used when `codeon-desktop` enables `perf-monitor`.
+perf-monitor = []
+
+[dependencies]
+codeon-plugin-runtime = { path = "../../crates/codeon-plugin-runtime" }
+codeon-plugin-spec = { path = "../../crates/codeon-plugin-spec" }
+rune.workspace = true
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rune-psychoscript = { workspace = true, default-features = false, features = ["runtime", "compiler", "serde"] }
+
+[lints]
+workspace = true

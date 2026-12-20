@@ -1,0 +1,60 @@
+---
+title: "CLI eklentileri"
+description: "TUI eklentilerini Codeon yapılandırmanızdan CLI'ya yükleyin. CLI'ya özel eklentileri ve seçeneklerini cli.json dosyasında tanımlayın."
+---
+
+`codeon.json(c)` içinde yapılandırılan ve bir TUI bileşeni sunan eklentiler CLI tarafından otomatik olarak yüklenir. Eklenti geliştirmeyi öğrenmek için
+[Eklenti geliştirme](/build/plugins) sayfasına bakın. Aynı paketi `cli.json` dosyasına eklemeniz gerekmez. CLI,
+etkin eklenti listesini bağlı olduğu Codeon sunucusundan alır; bu nedenle sunucu uzakta olsa da çalışır.
+
+Yalnızca CLI'ya özel eklentiler için `cli.json` kullanın. Bu eklentiler terminalde yerel olarak çalışır ve CLI uzak bir sunucuya bağlandığında da etkin kalır:
+
+```json title="cli.json"
+{
+  "plugins": [
+    "codeon.example",
+    "codeon.example@1.0.0",
+    "@example/codeon-tui",
+    "@example/codeon-tui@1.0.0",
+    "./plugins/status",
+    "../plugins/status",
+    "/home/user/plugins/status",
+    "file:///home/user/plugins/status"
+  ]
+}
+```
+
+Girdiler sırayla işlenir. Eşleşen eklentileri devre dışı bırakmak için bir kimliğin veya joker karakterin başına `-` ekleyin:
+
+```json title="cli.json"
+{
+  "plugins": ["*", "-codeon.notifications", "-team.*"]
+}
+```
+
+Eklenti seçeneklerini nesne biçimiyle iletin:
+
+```json title="cli.json"
+{
+  "plugins": [
+    {
+      "package": "@example/codeon-tui",
+      "options": {
+        "compact": true
+      }
+    }
+  ]
+}
+```
+
+Codeon ayrıca genel yapılandırma dizinindeki ve projedeki `.codeon` dizinlerindeki eklentileri de keşfeder. Her eklenti, yayımlanmış bir paketle aynı düzeni kullanır; sunucu ve TUI giriş noktaları bir arada tutulur.
+
+```text title="Plugin discovery paths"
+<global-config>/plugins/status/index.ts
+<global-config>/plugins/status/tui.ts
+<project>/.codeon/plugins/status/index.ts
+<project>/.codeon/plugins/status/tui.ts
+```
+
+Keşfedilen eklentiler `@codeon/plugin/tui` paketini doğrudan içe aktarabilir; Codeon paketi çalışma zamanında çözer. Örnekler için
+[TUI eklentileri geliştirme](/build/plugins/cli) sayfasına bakın.

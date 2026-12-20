@@ -1,0 +1,22 @@
+[package]
+name = "codeon-feature-subagents"
+version = "0.0.1"
+description = "Subagents activity capsule, background shells state machine, shell output followers, and subagent reply bar for Codeon (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-knobs.workspace = true
+rune-theme-codeon.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+session-view = { path = "../../crates/session-view" }
+
+[lints]
+workspace = true

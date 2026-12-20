@@ -1,0 +1,20 @@
+[package]
+name = "codeon-feature-mcp"
+version = "0.0.1"
+description = "MCP server toggle state machine, MCPs dialog, and browser OAuth sign-in dialog for Codeon (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+harness-log = { path = "../../crates/harness-log" }
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-codeon.workspace = true
+
+[lints]
+workspace = true

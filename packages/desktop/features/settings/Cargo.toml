@@ -1,0 +1,25 @@
+[package]
+name = "codeon-feature-settings"
+version = "0.0.1"
+description = "Settings screen, preferences persistence, search, and all built-in settings pages for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+harness-log = { path = "../../crates/harness-log" }
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-platform = { path = "../../crates/codeon-platform" }
+codeon-runtime = { path = "../../crates/codeon-runtime" }
+codeon-search = { path = "../../crates/codeon-search" }
+codeon-servers = { path = "../../crates/codeon-servers" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+rune-theme-codeon.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

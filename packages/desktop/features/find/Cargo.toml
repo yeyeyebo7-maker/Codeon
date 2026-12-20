@@ -1,0 +1,21 @@
+[package]
+name = "codeon-feature-find"
+version = "0.0.1"
+description = "Session timeline Find (Cmd/Ctrl+F) state machine, incremental transcript search index, match highlighting, and find bar for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+memchr = "2"
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-search = { path = "../../crates/codeon-search" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit = { workspace = true, features = ["markdown"] }
+session-view = { path = "../../crates/session-view" }
+
+[lints]
+workspace = true

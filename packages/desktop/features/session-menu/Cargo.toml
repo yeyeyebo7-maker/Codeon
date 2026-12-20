@@ -1,0 +1,20 @@
+[package]
+name = "codeon-feature-session-menu"
+version = "0.0.1"
+description = "Session right-click context menus, inline and dialog rename, undoable delete, export, and per-session read/mute/hide preferences for Codeon (Rune)"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-kernel = { path = "../../crates/codeon-kernel" }
+codeon-kit = { path = "../../crates/codeon-kit" }
+codeon-runtime = { path = "../../crates/codeon-runtime" }
+codeon-ui = { path = "../../crates/codeon-ui" }
+rune.workspace = true
+rune-kit.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

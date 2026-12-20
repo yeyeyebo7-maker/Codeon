@@ -1,0 +1,19 @@
+# D131: no "Update Codeon" command
+
+## TypeScript
+
+The CLI always hands the TUI an updater (`packages/cli/src/commands/handlers/default.ts:126-141`), so `app.tsx`
+registers `codeon.update` ("Update Codeon", `/update`, `app.tsx:1062-1072`) and the palette lists it under
+System.
+
+## Rust
+
+The TUI registers `codeon.update` only once something sets an update source
+(`crates/tui/src/features/update_notification.rs` `set_source`), and the CLI sets none: the palette has no "Update
+Codeon" and `/update` is not a command. The update notice and dialog exist and run under tests.
+
+## Reason
+
+The TUI has no updater of its own yet: `codeon-native upgrade` updates from the command line (D01), and the
+D.2 update flow brings it to the TUI. Driven by
+`parity/scenarios/D131/palette.pty.ts` (checkpoint `update`, at most two lines; the result row differs in one).

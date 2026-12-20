@@ -1,0 +1,18 @@
+[package]
+name = "codeon-feature-plugin-dormancy"
+version = "0.0.1"
+description = "Plugin dormancy lifecycle, periodic active-window sleep sweeps, page-scoped Settings wakes, and quiescent poll gating for Codeon (Rune)"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+codeon-i18n = { path = "../../crates/codeon-i18n" }
+codeon-plugin-runtime = { path = "../../crates/codeon-plugin-runtime" }
+codeon-plugin-spec = { path = "../../crates/codeon-plugin-spec" }
+codeon-runtime = { path = "../../crates/codeon-runtime" }
+rune.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

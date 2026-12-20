@@ -1,0 +1,64 @@
+---
+title: "Hermes"
+description: "استخدم نماذج Console وGo من Hermes Agent."
+---
+
+يتضمّن [Hermes Agent](https://hermes-agent.nousresearch.com) مزوّدي Codeon للدفع حسب الاستخدام ولاشتراك Go. ويختار
+API المناسبة لكل نموذج مدفوع أو نموذج Go. وتتطلّب نماذج المحادثة المجانية استخدام Codeon، وتُرفض طلباتها من Hermes برمز HTTP `403`.
+
+<Callout>
+يتيح لك [Console CLI](/console/harnesses#console-cli) إعداد Hermes بأمر واحد، بما يشمل سياسات مساحة العمل
+  وخوادم MCP والمهارات والتعليمات. شغّل `npx @codeon/console setup hermes`. والخطوات أدناه تعدّه
+  يدويًا.
+</Callout>
+
+| المزوّد        | الخطة          | متغيّر المفتاح           |
+| -------------- | ------------- | ---------------------- |
+| `codeon-zen` | الدفع حسب الاستخدام | `CODEON_ZEN_API_KEY` |
+| `codeon-go`  | Go            | `CODEON_GO_API_KEY`  |
+
+## الإعداد
+
+شغّل إعداد النموذج واختر **Codeon Zen** للدفع حسب الاستخدام أو **Codeon Go** لـ Go.
+
+```bash
+hermes model
+```
+
+الصق [مفتاح API شخصي](/console/harnesses#get-an-api-key)، ثم اختر نموذجًا. ويحفظ Hermes
+المفتاح في `~/.hermes/.env` والاختيار في `~/.hermes/config.yaml`.
+
+```yaml title="~/.hermes/config.yaml"
+model:
+  provider: codeon-go
+  default: kimi-k3
+```
+
+<Callout>يتطلّب Go معرّف جلسة في كل طلب. ويرسله Hermes تلقائيًا بدءًا من الإصدار v0.21.6.</Callout>
+
+## النماذج
+
+استخدم معرّفات النماذج من جدول [Console](/console/models#endpoints) أو [Go](/console/go#endpoints) دون بادئة.
+وبدّل النماذج في جلسة بـ `/model`، أو اختر نموذجًا لتشغيل واحد.
+
+```bash
+hermes chat --provider codeon-zen --model claude-sonnet-5-5
+```
+
+## Console MCP
+
+أضف خادم [Console MCP](/console/harnesses#console-mcp) مع OAuth، ثم سجّل الدخول من المتصفح.
+
+```bash
+hermes mcp add codeon-console --url https://codeon.ai/console/mcp --auth oauth
+hermes mcp login codeon-console
+```
+
+أو أضفه إلى `~/.hermes/config.yaml` وشغّل `/reload-mcp` في جلسة.
+
+```yaml title="~/.hermes/config.yaml"
+mcp_servers:
+  codeon-console:
+    url: https://codeon.ai/console/mcp
+    auth: oauth
+```

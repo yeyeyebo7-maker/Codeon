@@ -1,0 +1,93 @@
+---
+title: "AI SDK"
+description: "Call Codeon models from the AI SDK with @codeon/ai-sdk-provider, and read what each request cost."
+---
+
+[`@codeon/ai-sdk-provider`](https://www.npmjs.com/package/@codeon/ai-sdk-provider) calls Codeon models from the
+[AI SDK](https://ai-sdk.dev). It sends each model's requests in that model's own API and returns what the request cost.
+
+```bash
+npm install @codeon/ai-sdk-provider ai
+```
+
+```ts
+import { codeon } from "@codeon/ai-sdk-provider"
+import { generateText } from "ai"
+
+const { text } = await generateText({
+  model: codeon("kimi-k3"),
+  prompt: "Say hi",
+})
+```
+
+## Authentication
+
+The provider reads a [personal API key](/console/api#personal-api-keys) or a
+[service account key](/console/api#service-accounts) from `CODEON_API_KEY`. To pass one yourself, create a provider
+with `createCodeon`.
+
+```ts
+import { createCodeon } from "@codeon/ai-sdk-provider"
+
+const codeon = createCodeon({ apiKey: process.env.MY_CODEON_KEY })
+```
+
+## Models
+
+`codeon(model)` takes any model ID from the [model list](/console/api/models). The package calls Claude models
+through Messages, GPT models through Responses, Gemini models through `generateContent`, and other models through Chat
+Completions, the same [endpoints](/console/api/inference#endpoints) you'd call yourself.
+
+```ts
+codeon("glm-5.3")
+codeon("deepseek-v4.1-flash")
+codeon("claude-sonnet-5-5")
+```
+
+Embedding, image and decision models have their own methods.
+
+```ts
+codeon.embeddingModel("qwen3-embedding-8b")
+codeon.imageModel("gemini-nano-banana-2.1")
+codeon.decisionModel("jev-1.14")
+```
+
+## Go
+
+`codeon.go(model)` calls [Go](/console/go) models and charges them to your Go subscription. Go requires a session
+ID for each conversation: pass it as `sessionId`.
+
+```ts
+await generateText({
+  model: codeon.go("glm-5.3"),
+  prompt: "Say hi",
+  providerOptions: { codeon: { sessionId: conversationID } },
+})
+```
+
+To use one session ID for every request, pass it to `createCodeon({ sessionId })`.
+
+## Connected providers
+
+`codeon.connection(id)` calls the models of a provider you [connected](/console/providers), with that provider's
+key. The connection ID (`conn_...`) is on the provider's page in the Console.
+
+```ts
+const openrouter = codeon.connection("conn_...")
+
+await generateText({ model: openrouter("moonshotai/kimi-k3"), prompt: "Say hi" })
+```
+
+## Usage
+
+Every response carries what the request cost at `providerMetadata.codeon.usage`, with the same fields as the
+[Inference API's cost](/console/api/inference#cost) in camelCase. A stream reports it when it finishes.
+
+```ts
+const { providerMetadata } = await generateText({ model: codeon("kimi-k3"), prompt: "Say hi" })
+
+providerMetadata?.codeon?.usage
+// { cost: 0.00041, listCost: 0.00041, billingSource: "balance", tokens: { input: 12, output: 24, ... } }
+```
+
+`providerMetadata.codeon.requestId` is the ID Codeon logged the request under. Include it when you contact support.
